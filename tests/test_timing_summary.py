@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from qor_tools.timing_summary import (  # noqa: E402
+from qor_tools.timing_summary import (
     collect_files,
     format_table,
     main,

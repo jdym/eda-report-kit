@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """把 report_timing 的文本报告整理成一张可排序的 slack 表。
 
 支持 Synopsys PrimeTime / Design Compiler 的默认 `report_timing` 文本格式。
@@ -19,15 +18,15 @@ import sys
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
-# 报告里各字段的行首形式（统一带 re.M，按行匹配）
-_RE_STARTPOINT = re.compile(r"^\s*Startpoint:\s*(\S+)", re.M)
-_RE_ENDPOINT = re.compile(r"^\s*Endpoint:\s*(\S+)", re.M)
-_RE_GROUP = re.compile(r"^\s*Path Group:\s*(\S+)", re.M)
-_RE_TYPE = re.compile(r"^\s*Path Type:\s*(\S+)", re.M)
+# 报告里各字段的行首形式（统一带 re.MULTILINE，按行匹配）
+_RE_STARTPOINT = re.compile(r"^\s*Startpoint:\s*(\S+)", re.MULTILINE)
+_RE_ENDPOINT = re.compile(r"^\s*Endpoint:\s*(\S+)", re.MULTILINE)
+_RE_GROUP = re.compile(r"^\s*Path Group:\s*(\S+)", re.MULTILINE)
+_RE_TYPE = re.compile(r"^\s*Path Type:\s*(\S+)", re.MULTILINE)
 _RE_CLOCK = re.compile(r"clocked by\s+([^\s)]+)\s*\)")
-_RE_SLACK = re.compile(r"^\s*slack\s*\((VIOLATED|MET)\)\s*(-?\d+(?:\.\d+)?)", re.M)
-_RE_ARRIVAL = re.compile(r"^\s*data arrival time\s+(-?\d+(?:\.\d+)?)\s*$", re.M)
-_RE_REQUIRED = re.compile(r"^\s*data required time\s+(-?\d+(?:\.\d+)?)\s*$", re.M)
+_RE_SLACK = re.compile(r"^\s*slack\s*\((VIOLATED|MET)\)\s*(-?\d+(?:\.\d+)?)", re.MULTILINE)
+_RE_ARRIVAL = re.compile(r"^\s*data arrival time\s+(-?\d+(?:\.\d+)?)\s*$", re.MULTILINE)
+_RE_REQUIRED = re.compile(r"^\s*data required time\s+(-?\d+(?:\.\d+)?)\s*$", re.MULTILINE)
 
 # 报告里 "Startpoint:" 行标志一条 path 的开始
 _PATH_SPLIT = re.compile(r"(?m)^\s*Startpoint:")
