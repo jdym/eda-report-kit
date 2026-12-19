@@ -1,0 +1,57 @@
+# Verilog/SystemVerilog + Python 仓库的最小 CI
+# 放到仓库的 .github/workflows/ci.yml
+# 作用：PR / push 时自动 lint RTL（Verilator）并检查 Python 脚本（ruff）
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: Lint RTL
+        run: |
+          if ls rtl/*.sv rtl/*.v >/dev/null 2>&1; then
+            verilator --lint-only -Wall --timing \
+              -Irtl rtl/*.sv rtl/*.v 2>&1 | tee lint.log
+            # 只把 error 当失败，warning 先打印不阻断
+            if grep -q "%Error" lint.log; then
+              echo "::error::Verilator 报错，查看上方 lint.log"
+              exit 1
+            fi
+          else
+            echo "没有找到 rtl/*.sv 或 rtl/*.v，跳过"
+          fi
+
+  lint-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Ruff check
+        run: ruff check .
+
+      - name: Unit tests
+        run: |
+          if [ -d tests ]; then
+            python -m unittest discover -s tests -v
+          else
+            echo "没有 tests/ 目录，跳过"
+          fi

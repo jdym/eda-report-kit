@@ -1,0 +1,169 @@
+# ============================================================
+# Verilog / SystemVerilog / EDA 工程通用 .gitignore
+# 覆盖：VCS、Xcelium、Questa/ModelSim、Vivado、Quartus、Genus/Innovus、DC、KLayout、Python
+# 用法：复制到仓库根目录并改名 .gitignore
+# ============================================================
+
+# ---------- 仿真波形与产物 ----------
+*.vcd
+*.fst
+*.fsdb
+*.shm
+*.wlf
+*.wdb
+*.sav
+*.vpd
+*.ghw
+*.trn
+*.lxt
+*.lxt2
+*.wave
+waves.shm/
+*.rsdb/
+*.dsn/
+*.trn
+
+# ---------- Synopsys VCS ----------
+simv
+simv.*
+csrc/
+ucli.key
+vcs.key
+*.daidir/
+DVEfiles/
+inter.vpd
+novas.*
+verdiLog/
+*.fsdb.*
+vc_hdrs.h
+*.svf
+
+# ---------- Cadence Xcelium / Incisive ----------
+xcelium.d/
+*.irun*
+*.simvision*
+INCA_libs/
+cds.lib.local
+
+# ---------- Siemens Questa / ModelSim ----------
+work/
+library/
+modelsim.ini
+transcript
+vsim.wlf
+*.mpf
+*_opt/
+wlf/
+
+# ---------- 综合：Synopsys DC ----------
+work/
+alib-52/
+*.pvl
+*.syn
+*.mr
+*.ddc
+*.sdf.gz
+command.log
+default.svf
+*.mapped.v
+
+# ---------- 综合/实现：Cadence Genus / Innovus ----------
+PBS/
+*.logv
+fv/
+genus.cmd
+genus.log*
+innovus.cmd
+innovus.log*
+*.enc.dat/
+*.enc/
+*.dbs/
+*.svf.gz
+timingReports/
+*.rpt.gz
+
+# ---------- Xilinx Vivado ----------
+.Xil/
+*.jou
+*.log
+*.dcp
+*.dcp.*
+*.bit
+*.bin
+*.ltx
+*.xpr
+*.xpr.*
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.ip_user_files/
+*.gen/
+*.srcs/sources_1/bd/*/ip/*/synth/
+*.str
+*.twr
+*.pb
+vivado*.backup.*
+usage_statistics_webtalk*
+
+# ---------- Intel Quartus ----------
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+*.qws
+*.sof
+*.pof
+*.sopcinfo
+*.jdi
+*.qdb
+
+# ---------- 通用综合/布局布线中间结果 ----------
+*.def.gz
+*.spef.gz
+*.gds.gz
+*.oas.gz
+*.log
+*.err
+*.drc.rpt
+*.lvs.rpt
+*.summary
+*.csv.tmp
+
+# ---------- 提交前明确保留的报告（按需放开） ----------
+# !results/final/*.rpt
+# !docs/report/*.csv
+
+# ---------- 脚本与 Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.png.tmp
+
+# ---------- 编辑器与操作系统 ----------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 密钥与敏感文件（重要） ----------
+*.pem
+*.key
+*.p12
+*.keystore
+.secrets
+*credential*
+# 工艺库/IP 数据：确认过再决定是否入库，默认不提交
+# *.lib
+# *.db
+# *.lef
